@@ -327,7 +327,7 @@ function getStyles(colors: Colors) {
   input: {
     flex: 1,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.borderInput,
     borderRadius: radii.pill,
     paddingHorizontal: 16,
     paddingVertical: 10,

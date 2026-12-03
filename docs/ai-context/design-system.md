@@ -21,8 +21,9 @@ Fonte: `src/theme/colors.ts`, que cita `lumi_registro_completo_projeto.docx` se�
 | — | `#FFFFFF` | `onCta` (texto sobre `ctaPrimary`) |
 | — | `#C9C2D9` | `ctaPrimaryDisabled` |
 | — | `#8F85A8` | `onCtaDisabled` |
+| — | `#9890A6` | `borderInput` (borda de campo de formulário — `ux-backlog.md` #30, 2026-12-03) |
 
-`text`, `textMuted`, `card`, `ctaPrimary` e os tokens `onCta*` não vêm do documento de marca — foram definidos direto no código (decisão de implementação, não de marca). `ctaPrimary` é **distinto** de `primary`: `primary` continua o lilás claro usado em chips/seleções e bolinhas de calendário (texto escuro por cima); `ctaPrimary` é só pros botões de ação principal (texto branco por cima) — ver `ux-backlog.md` #27 pro porquê da separação.
+`text`, `textMuted`, `card`, `ctaPrimary` e os tokens `onCta*` não vêm do documento de marca — foram definidos direto no código (decisão de implementação, não de marca). `ctaPrimary` é **distinto** de `primary`: `primary` continua o lilás claro usado em chips/seleções e bolinhas de calendário (texto escuro por cima); `ctaPrimary` é só pros botões de ação principal (texto branco por cima) — ver `ux-backlog.md` #27 pro porquê da separação. Pelo mesmo motivo, `borderInput` é **distinto** de `border`: `border` continua a borda clara usada em cards/divisórias/chips/calendário; `borderInput` é só pra borda de campo de texto editável (`TextInput`), que precisa de mais contraste (3:1, limite de componente) do que uma divisória decorativa.
 
 ## Tipografia
 

@@ -110,7 +110,7 @@ function getStyles(colors: Colors) {
   bannerText: { fontSize: 12, color: colors.text },
   input: {
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.borderInput,
     borderRadius: radii.sm,
     paddingHorizontal: 12,
     paddingVertical: 10,

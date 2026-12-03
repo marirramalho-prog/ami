@@ -515,7 +515,7 @@ function getStyles(colors: Colors) {
   label: { fontSize: 13, fontWeight: '600', color: colors.text },
   input: {
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.borderInput,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
