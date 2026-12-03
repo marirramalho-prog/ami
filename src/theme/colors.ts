@@ -22,6 +22,11 @@ const light = {
   ctaPrimaryDisabled: '#C9C2D9',
   onCta: '#FFFFFF',
   onCtaDisabled: '#8F85A8',
+  // Borda de campo de formulário — distinta de `border` (cards/divisórias/chips, que
+  // continuam com a borda clara). `border` falha contraste de limite de componente
+  // (1,56:1, precisa de 3:1) — corrigido só nos campos de texto editável
+  // (ux-backlog.md #30, auditoria de design 2026-12-02).
+  borderInput: '#9890A6',
 } as const;
 
 // Modo escuro — roxos profundos em vez de preto puro, pedido explícito da Mari (ux-backlog.md #14).
@@ -48,6 +53,9 @@ const dark = {
   ctaPrimaryDisabled: '#4A4166',
   onCta: '#FFFFFF',
   onCtaDisabled: '#9C93B3',
+  // Mesma lógica do `borderInput` claro, clareado pro fundo escuro — não vem da
+  // auditoria (que só mediu o modo claro). Derivação própria, a validar com a Mari.
+  borderInput: '#8982A3',
 } as const;
 
 export type Colors = { [K in keyof typeof light]: string };

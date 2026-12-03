@@ -90,7 +90,7 @@ function getStyles(colors: Colors) {
     row: { flexDirection: 'row', gap: 8 },
     input: {
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: colors.borderInput,
       borderRadius: 10,
       paddingHorizontal: 12,
       paddingVertical: 10,

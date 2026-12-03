@@ -718,7 +718,7 @@ function getStyles(colors: Colors) {
   helper: { ...typography.caption, color: colors.textMuted },
   input: {
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.borderInput,
     borderRadius: radii.sm,
     paddingHorizontal: 12,
     paddingVertical: 10,

@@ -64,7 +64,7 @@ function getStyles(colors: Colors) {
   return StyleSheet.create({
     input: {
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: colors.borderInput,
       borderRadius: 10,
       paddingHorizontal: 12,
       paddingVertical: 10,
