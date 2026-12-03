@@ -1,6 +1,6 @@
 # Design System — Âmi
 
-**Status: informal.** Existe uma paleta de cores oficial e centralizada; tipografia, espaçamento, raios de borda e componentes **não têm tokens compartilhados** — cada tela define seus próprios números no `StyleSheet` local. Isto é um fato observado no código, não uma recomendação — decidir se vale formalizar entra no backlog (`ux-backlog.md`), com sua aprovação antes de qualquer mudança.
+**Status: formalizado (2026-12-03).** Paleta, tipografia, espaçamento e raios agora têm tokens compartilhados (`src/theme/colors.ts`, `typography.ts`, `spacing.ts`), e as 10 telas + `ChipSelector.tsx` já foram migradas pra usá-los onde o valor batia exatamente (`ux-backlog.md` #16). Componentes (Button, Card, Chip) ainda não são compartilhados no código do app — só existem como referência no Design System artifact do claude.ai.
 
 ## Paleta de cores (oficial, confirmada)
 
@@ -15,18 +15,18 @@ Fonte: `src/theme/colors.ts`, que cita `lumi_registro_completo_projeto.docx` se�
 | Azul gelo | `#E1EEF7` | — |
 | Cinza lilás | `#D1CDDA` | `border` |
 | — | `#3A3550` | `text` |
-| — | `#7A7390` | `textMuted` |
+| — | `#675F7A` | `textMuted` (escurecido de `#7A7390` em 2026-11-11 — `ux-backlog.md` #17, contraste AA) |
 | — | `#FFFFFF` | `card` |
 
 `text`, `textMuted` e `card` não vêm do documento de marca — foram definidos direto no código (decisão de implementação, não de marca).
 
-## Tipografia — não documentado (pendente)
+## Tipografia
 
-Não existe arquivo de tokens de tipografia. Tamanhos observados em uso real (ex: `AgendaScreen.tsx`): títulos de tela em 24px/700, labels em 13px/600, texto de apoio em 12px, corpo em 14-16px. Repetidos de memória em cada tela, não importados de um lugar comum.
+`src/theme/typography.ts`: `title` (24px, Fraunces 600 SemiBold — aprovado em 2026-11-12), `label` (13px/600), `body` (15px/400), `caption` (12px/400). As 10 telas já usam `typography.title` pros títulos; `label`/`caption` migrados onde o valor batia exatamente (nem todo texto 13px/12px no código usa esses estilos — alguns são combinações parciais que não batiam 100% com o token, documentado caso a caso nos commits da migração).
 
-## Espaçamento e raios — não documentado (pendente)
+## Espaçamento e raios
 
-Mesma situação: `padding: 16`, `borderRadius: 16` (cards grandes), `borderRadius: 10` (botões/inputs), `borderRadius: 14` (cards de item) aparecem como números soltos, repetidos tela a tela, sem uma escala nomeada.
+`src/theme/spacing.ts`: `spacing` (`xs`:4, `sm`:8, `md`:16, `lg`:24, `xl`:32) e `radii` (`sm`:10 — botões/inputs, `md`:14 — cards de item, `lg`:16 — cards grandes, `pill`:20 — chips, adicionado em 2026-12-03). Migrados nas 10 telas + `ChipSelector.tsx` onde o valor batia exatamente. Valores sem token correspondente (ex: `gap:10`, `padding:14` de alguns cards, `borderRadius:12/21`) seguem soltos de propósito — não inventamos token novo além do `radii.pill`.
 
 ## Componentes
 
