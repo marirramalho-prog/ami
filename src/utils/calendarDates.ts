@@ -51,7 +51,11 @@ const MESES = [
 ];
 
 export function labelMesAno(date: Date): string {
-  return `${MESES[date.getMonth()]} de ${date.getFullYear()}`;
+  const mes = MESES[date.getMonth()];
+  // Só a inicial do mês maiúscula — "Dezembro de 2026", não "Dezembro De 2026".
+  // Capitalizado aqui, não via `textTransform: 'capitalize'` no estilo do texto,
+  // que maiusculizava o "de" também (ux-backlog.md #32).
+  return `${mes.charAt(0).toUpperCase()}${mes.slice(1)} de ${date.getFullYear()}`;
 }
 
 const DIAS_ABREV = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
