@@ -15,6 +15,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { typography } from '../theme/typography';
+import { spacing, radii } from '../theme/spacing';
 import mascoteIcon from '../../assets/mascote/avatar-circular-bust.png';
 import FadeIn from '../components/FadeIn';
 import { Child, childFullName } from '../types/child';
@@ -687,11 +688,11 @@ function getStyles(colors: Colors) {
   subtitle: { fontSize: 13, color: colors.textMuted, marginTop: 2, marginBottom: 12 },
   empty: { textAlign: 'center', color: colors.textMuted, marginTop: 12 },
   mascoteEmpty: { width: 56, height: 56, marginBottom: 12 },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginBottom: 12 },
   chip: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
     backgroundColor: colors.card,
@@ -701,8 +702,8 @@ function getStyles(colors: Colors) {
   chipTextSelected: { color: colors.text, fontWeight: '600' },
   form: {
     backgroundColor: colors.card,
-    borderRadius: 16,
-    padding: 16,
+    borderRadius: radii.lg,
+    padding: spacing.md,
     gap: 10,
     borderWidth: 1,
     borderColor: colors.border,
@@ -713,12 +714,12 @@ function getStyles(colors: Colors) {
   resumoLinha: { fontSize: 13, color: colors.text },
   edit: { color: colors.textMuted, fontSize: 12, fontWeight: '600' },
   divider: { height: 1, backgroundColor: colors.border, marginVertical: 6 },
-  label: { fontSize: 13, fontWeight: '600', color: colors.text },
-  helper: { fontSize: 12, color: colors.textMuted },
+  label: { ...typography.label, color: colors.text },
+  helper: { ...typography.caption, color: colors.textMuted },
   input: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingHorizontal: 12,
     paddingVertical: 10,
     color: colors.text,
@@ -727,7 +728,7 @@ function getStyles(colors: Colors) {
   inputDesabilitado: { opacity: 0.5 },
   saveButton: {
     backgroundColor: colors.primary,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingVertical: 12,
     alignItems: 'center',
     marginTop: 4,
@@ -738,11 +739,11 @@ function getStyles(colors: Colors) {
   timeRow: { flexDirection: 'row', gap: 10 },
   horaInput: { flex: 1 },
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  checkboxRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: -4 },
+  checkboxRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: -4 },
   checkboxLabel: { fontSize: 12, color: colors.textMuted },
   addButton: {
     width: 42,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     backgroundColor: colors.secondary,
     alignItems: 'center',
     justifyContent: 'center',
@@ -776,7 +777,7 @@ function getStyles(colors: Colors) {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.brancoSuave,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     padding: 10,
     borderWidth: 1,
     borderColor: colors.border,
@@ -784,7 +785,7 @@ function getStyles(colors: Colors) {
   despertarTitulo: { fontSize: 13, fontWeight: '600', color: colors.text },
   despertarDetalhes: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
   novoDespertar: {
-    gap: 8,
+    gap: spacing.sm,
     borderWidth: 1,
     borderColor: colors.border,
     borderStyle: 'dashed',
@@ -793,13 +794,13 @@ function getStyles(colors: Colors) {
   },
   addDespertarButton: {
     backgroundColor: colors.secondary,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingVertical: 10,
     alignItems: 'center',
   },
-  calendarHeader: { marginTop: 24, marginBottom: 12, gap: 8 },
+  calendarHeader: { marginTop: 24, marginBottom: 12, gap: spacing.sm },
   navRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 20 },
-  navSeta: { fontSize: 16, color: colors.text, paddingHorizontal: 8 },
+  navSeta: { fontSize: 16, color: colors.text, paddingHorizontal: spacing.sm },
   navLabel: { fontSize: 14, fontWeight: '700', color: colors.text, textTransform: 'capitalize' },
   });
 }
