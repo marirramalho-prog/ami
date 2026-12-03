@@ -138,7 +138,9 @@ function getStyles(colors: Colors) {
   celulaSelecionada: { backgroundColor: colors.lavandaClaro },
   celulaHoje: { backgroundColor: colors.card },
   headerLabel: {
-    fontSize: 8,
+    // 9px, não 8px: piso de legibilidade do #31 (ux-backlog.md) — verificado
+    // no preview que ainda cabe nas 7 colunas de 375px sem quebrar linha.
+    fontSize: 9,
     fontWeight: '700',
     color: colors.textMuted,
   },
@@ -153,8 +155,8 @@ function getStyles(colors: Colors) {
     justifyContent: 'center',
   },
   listaItens: { gap: 2, width: '100%' },
-  itemLinha: { fontSize: 8, color: colors.text },
-  maisTexto: { fontSize: 8, color: colors.textMuted },
+  itemLinha: { fontSize: 10, color: colors.text },
+  maisTexto: { fontSize: 10, color: colors.textMuted },
   detalhe: {
     backgroundColor: colors.card,
     borderRadius: 14,
