@@ -388,7 +388,6 @@ function getStyles(colors: Colors) {
     fontSize: 14,
     fontWeight: '700',
     color: colors.text,
-    textTransform: 'capitalize',
   },
   input: {
     borderWidth: 1,

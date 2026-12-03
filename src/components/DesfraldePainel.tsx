@@ -255,7 +255,7 @@ function getStyles(colors: Colors) {
     sectionTitle: { fontSize: 14, fontWeight: '700', color: colors.text },
     navRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 20 },
     navSeta: { fontSize: 16, color: colors.text, paddingHorizontal: 8 },
-    navLabel: { fontSize: 14, fontWeight: '700', color: colors.text, textTransform: 'capitalize' },
+    navLabel: { fontSize: 14, fontWeight: '700', color: colors.text },
     divider: { height: 1, backgroundColor: colors.border, marginVertical: 2 },
     resumoLinha: { fontSize: 13, color: colors.text },
     helper: { fontSize: 12, color: colors.textMuted },

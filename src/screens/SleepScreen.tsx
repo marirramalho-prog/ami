@@ -801,6 +801,6 @@ function getStyles(colors: Colors) {
   calendarHeader: { marginTop: 24, marginBottom: 12, gap: spacing.sm },
   navRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 20 },
   navSeta: { fontSize: 16, color: colors.text, paddingHorizontal: spacing.sm },
-  navLabel: { fontSize: 14, fontWeight: '700', color: colors.text, textTransform: 'capitalize' },
+  navLabel: { fontSize: 14, fontWeight: '700', color: colors.text },
   });
 }

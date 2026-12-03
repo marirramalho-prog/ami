@@ -1667,7 +1667,7 @@ function getStyles(colors: Colors) {
     avisoGuia: { fontSize: 12, color: colors.textMuted, marginBottom: 4 },
     navRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 20 },
     navSeta: { fontSize: 16, color: colors.text, paddingHorizontal: spacing.sm },
-    navLabel: { fontSize: 14, fontWeight: '700', color: colors.text, textTransform: 'capitalize' },
+    navLabel: { fontSize: 14, fontWeight: '700', color: colors.text },
     warning: { fontSize: 12, color: '#B5555A' },
   });
 }
