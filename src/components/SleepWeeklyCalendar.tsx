@@ -155,7 +155,9 @@ function getStyles(colors: Colors) {
   },
   celulaSelecionada: { backgroundColor: colors.lavandaClaro },
   celulaHoje: { backgroundColor: colors.card },
-  headerLabel: { fontSize: 8, fontWeight: '700', color: colors.textMuted },
+  // 9px, não 8px: piso de legibilidade do #31 (ux-backlog.md) — verificado
+  // no preview que ainda cabe nas 7 colunas de 375px sem quebrar linha.
+  headerLabel: { fontSize: 9, fontWeight: '700', color: colors.textMuted },
   diaNumero: { fontSize: 12, color: colors.text },
   diaNumeroHoje: { color: colors.text, fontWeight: '700' },
   diaNumeroHojeBadge: {
@@ -167,7 +169,7 @@ function getStyles(colors: Colors) {
     justifyContent: 'center',
   },
   listaItens: { gap: 2, width: '100%' },
-  itemLinha: { fontSize: 8, color: colors.text },
+  itemLinha: { fontSize: 10, color: colors.text },
   detalhe: {
     backgroundColor: colors.card,
     borderRadius: 14,

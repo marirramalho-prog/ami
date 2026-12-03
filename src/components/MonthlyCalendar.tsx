@@ -142,7 +142,9 @@ function getStyles(colors: Colors) {
   headerLabel: {
     flex: 1,
     textAlign: 'center',
-    fontSize: 8,
+    // 9px, não 8px: piso de legibilidade do #31 (ux-backlog.md) — verificado
+    // no preview que ainda cabe nas 7 colunas de 375px sem quebrar linha.
+    fontSize: 9,
     fontWeight: '700',
     color: colors.textMuted,
   },
@@ -170,8 +172,8 @@ function getStyles(colors: Colors) {
   },
   diaForaDoMes: { color: colors.textMuted, opacity: 0.5 },
   listaItens: { gap: 1 },
-  itemLinha: { fontSize: 9, color: colors.text },
-  maisTexto: { fontSize: 9, color: colors.textMuted },
+  itemLinha: { fontSize: 10, color: colors.text },
+  maisTexto: { fontSize: 10, color: colors.textMuted },
   detalhe: {
     backgroundColor: colors.card,
     borderRadius: 14,
