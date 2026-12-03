@@ -16,6 +16,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { typography } from '../theme/typography';
+import { spacing, radii } from '../theme/spacing';
 import { Child, childFullName } from '../types/child';
 import { Caregiver } from '../types/caregiver';
 import { AgendaEvent } from '../types/routine';
@@ -499,26 +500,26 @@ function getStyles(colors: Colors) {
   return StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   scrollContent: { paddingHorizontal: 20, paddingTop: 60, paddingBottom: 40 },
-  title: { ...typography.title, color: colors.text, marginBottom: 16 },
+  title: { ...typography.title, color: colors.text, marginBottom: spacing.md },
   form: {
     backgroundColor: colors.card,
-    borderRadius: 16,
-    padding: 16,
+    borderRadius: radii.lg,
+    padding: spacing.md,
     gap: 10,
     borderWidth: 1,
     borderColor: colors.border,
   },
   sectionTitle: { fontSize: 14, fontWeight: '700', color: colors.text, marginTop: 4 },
   divider: { height: 1, backgroundColor: colors.border, marginVertical: 6 },
-  label: { fontSize: 13, fontWeight: '600', color: colors.text },
-  helper: { fontSize: 12, color: colors.textMuted, marginTop: -4 },
+  label: { ...typography.label, color: colors.text },
+  helper: { ...typography.caption, color: colors.textMuted, marginTop: -4 },
   helperSmall: { fontSize: 12, color: colors.textMuted },
   warning: { fontSize: 12, color: '#B5555A' },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   chip: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
     minHeight: 44,
@@ -531,7 +532,7 @@ function getStyles(colors: Colors) {
   input: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingHorizontal: 12,
     paddingVertical: 10,
     color: colors.text,
@@ -539,7 +540,7 @@ function getStyles(colors: Colors) {
   },
   addButton: {
     width: 42,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     backgroundColor: colors.secondary,
     alignItems: 'center',
     justifyContent: 'center',
@@ -549,7 +550,7 @@ function getStyles(colors: Colors) {
   switchLabel: { flex: 1 },
   button: {
     backgroundColor: colors.primary,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingVertical: 12,
     alignItems: 'center',
     marginTop: 4,
@@ -558,9 +559,9 @@ function getStyles(colors: Colors) {
   buttonText: { color: colors.text, fontWeight: '600' },
   storyCard: {
     backgroundColor: colors.card,
-    borderRadius: 16,
-    padding: 16,
-    marginTop: 16,
+    borderRadius: radii.lg,
+    padding: spacing.md,
+    marginTop: spacing.md,
     borderWidth: 1,
     borderColor: colors.border,
     gap: 8,
@@ -573,7 +574,7 @@ function getStyles(colors: Colors) {
   mascoteEmpty: { width: 40, height: 40, marginBottom: 4 },
   historyCard: {
     backgroundColor: colors.card,
-    borderRadius: 14,
+    borderRadius: radii.md,
     padding: 14,
     borderWidth: 1,
     borderColor: colors.border,
