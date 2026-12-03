@@ -258,7 +258,7 @@ export default function AgendaScreen() {
             onPress={handleAdd}
             disabled={!podeAdicionar}
           >
-            <Text style={styles.buttonText}>Adicionar à agenda</Text>
+            <Text style={[styles.buttonText, !podeAdicionar && styles.buttonTextDisabled]}>Adicionar à agenda</Text>
           </Pressable>
 
           <Pressable style={styles.importButton} onPress={() => setImportVisible(true)}>
@@ -409,14 +409,15 @@ function getStyles(colors: Colors) {
     justifyContent: 'space-between',
   },
   button: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.ctaPrimary,
     borderRadius: radii.sm,
     paddingVertical: 12,
     alignItems: 'center',
     marginTop: 4,
   },
-  buttonDisabled: { opacity: 0.5 },
-  buttonText: { color: colors.text, fontWeight: '600' },
+  buttonDisabled: { backgroundColor: colors.ctaPrimaryDisabled },
+  buttonText: { color: colors.onCta, fontWeight: '600' },
+  buttonTextDisabled: { color: colors.onCtaDisabled },
   importButton: {
     backgroundColor: colors.card,
     borderWidth: 1,

@@ -15,6 +15,13 @@ const light = {
   text: '#3A3550',
   // Escurecido de #7A7390 pra passar no mínimo AA (4.5:1) em texto normal — ux-backlog.md #17
   textMuted: '#675F7A',
+  // Botão de ação (CTA) — distinto de `primary` (usado em chips/seleções com texto escuro
+  // por cima, que continuam claros). Corrige contraste ~2:1 do botão desabilitado
+  // (ux-backlog.md #27, auditoria de design 2026-12-02): cor própria, não opacidade.
+  ctaPrimary: '#6B5A96',
+  ctaPrimaryDisabled: '#C9C2D9',
+  onCta: '#FFFFFF',
+  onCtaDisabled: '#8F85A8',
 } as const;
 
 // Modo escuro — roxos profundos em vez de preto puro, pedido explícito da Mari (ux-backlog.md #14).
@@ -35,6 +42,12 @@ const dark = {
   card: '#2A2440',
   text: '#EDEAF5',
   textMuted: '#A79FBF',
+  // Derivado do mesmo roxo do CTA claro, ajustado pro fundo escuro — não vem da
+  // auditoria de design (que só mediu o modo claro). Validar com a Mari.
+  ctaPrimary: '#8B7FC4',
+  ctaPrimaryDisabled: '#4A4166',
+  onCta: '#FFFFFF',
+  onCtaDisabled: '#9C93B3',
 } as const;
 
 export type Colors = { [K in keyof typeof light]: string };
