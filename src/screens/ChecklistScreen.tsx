@@ -14,6 +14,7 @@ import { useFocusEffect, useRoute } from '@react-navigation/native';
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { typography } from '../theme/typography';
+import { spacing, radii } from '../theme/spacing';
 import { ChecklistTemplate } from '../types/routine';
 import { loadChecklists, saveChecklists } from '../storage/routineStorage';
 import { confirmAction } from '../utils/confirm';
@@ -280,13 +281,13 @@ function getStyles(colors: Colors) {
   return StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   scrollContent: { paddingHorizontal: 20, paddingTop: 60, paddingBottom: 40 },
-  title: { ...typography.title, color: colors.text, marginBottom: 16 },
+  title: { ...typography.title, color: colors.text, marginBottom: spacing.md },
   novoChecklistButton: {
     backgroundColor: colors.primary,
     borderRadius: 12,
     paddingVertical: 14,
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: spacing.md,
   },
   novoChecklistButtonText: { color: colors.text, fontWeight: '700', fontSize: 15 },
   cancelarLink: {
@@ -298,27 +299,27 @@ function getStyles(colors: Colors) {
   },
   form: {
     backgroundColor: colors.card,
-    borderRadius: 16,
-    padding: 16,
+    borderRadius: radii.lg,
+    padding: spacing.md,
     gap: 10,
     borderWidth: 1,
     borderColor: colors.border,
   },
-  label: { fontSize: 13, fontWeight: '600', color: colors.text },
+  label: { ...typography.label, color: colors.text },
   input: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingHorizontal: 12,
     paddingVertical: 10,
     color: colors.text,
     backgroundColor: colors.brancoSuave,
   },
-  tipoRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  tipoRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   tipoChip: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
     minHeight: 44,
@@ -330,7 +331,7 @@ function getStyles(colors: Colors) {
   tipoChipTextSelected: { color: colors.text, fontWeight: '600' },
   button: {
     backgroundColor: colors.primary,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingVertical: 12,
     alignItems: 'center',
     marginTop: 4,
@@ -340,7 +341,7 @@ function getStyles(colors: Colors) {
   list: { paddingVertical: 16, gap: 12 },
   card: {
     backgroundColor: colors.card,
-    borderRadius: 14,
+    borderRadius: radii.md,
     padding: 14,
     borderWidth: 1,
     borderColor: colors.border,
@@ -354,8 +355,8 @@ function getStyles(colors: Colors) {
   cardProgress: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
   autoTag: {
     backgroundColor: colors.lavandaClaro,
-    borderRadius: 10,
-    paddingHorizontal: 8,
+    borderRadius: radii.sm,
+    paddingHorizontal: spacing.sm,
     paddingVertical: 2,
   },
   autoTagTexto: { fontSize: 10, fontWeight: '700', color: colors.text },
@@ -382,10 +383,10 @@ function getStyles(colors: Colors) {
     alignItems: 'center',
   },
   itemRemove: { fontSize: 16, color: colors.textMuted },
-  addItemRow: { flexDirection: 'row', gap: 8, marginTop: 4 },
+  addItemRow: { flexDirection: 'row', gap: spacing.sm, marginTop: 4 },
   addItemButton: {
     width: 42,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     backgroundColor: colors.secondary,
     alignItems: 'center',
     justifyContent: 'center',
