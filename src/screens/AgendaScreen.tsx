@@ -14,6 +14,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { typography } from '../theme/typography';
+import { spacing, radii } from '../theme/spacing';
 import { Child } from '../types/child';
 import { Caregiver } from '../types/caregiver';
 import { AgendaEvent, ChecklistTemplate } from '../types/routine';
@@ -349,26 +350,26 @@ function getStyles(colors: Colors) {
   return StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   scrollContent: { paddingHorizontal: 20, paddingTop: 60, paddingBottom: 40 },
-  title: { ...typography.title, color: colors.text, marginBottom: 16 },
+  title: { ...typography.title, color: colors.text, marginBottom: spacing.md },
   form: {
     backgroundColor: colors.card,
-    borderRadius: 16,
-    padding: 16,
+    borderRadius: radii.lg,
+    padding: spacing.md,
     gap: 10,
     borderWidth: 1,
     borderColor: colors.border,
   },
-  label: { fontSize: 13, fontWeight: '600', color: colors.text },
-  helper: { fontSize: 12, color: colors.textMuted, marginTop: -4 },
+  label: { ...typography.label, color: colors.text },
+  helper: { ...typography.caption, color: colors.textMuted, marginTop: -4 },
   calendarHeader: { marginTop: 28, marginBottom: 12, gap: 10 },
-  horaRow: { flexDirection: 'row', gap: 8 },
+  horaRow: { flexDirection: 'row', gap: spacing.sm },
   horaInput: { flex: 1 },
-  visualizacaoRow: { flexDirection: 'row', gap: 8 },
+  visualizacaoRow: { flexDirection: 'row', gap: spacing.sm },
   visToggle: {
     flex: 1,
     alignItems: 'center',
-    paddingVertical: 8,
-    borderRadius: 10,
+    paddingVertical: spacing.sm,
+    borderRadius: radii.sm,
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.card,
@@ -382,7 +383,7 @@ function getStyles(colors: Colors) {
     justifyContent: 'center',
     gap: 20,
   },
-  navSeta: { fontSize: 16, color: colors.text, paddingHorizontal: 8 },
+  navSeta: { fontSize: 16, color: colors.text, paddingHorizontal: spacing.sm },
   navLabel: {
     fontSize: 14,
     fontWeight: '700',
@@ -392,13 +393,13 @@ function getStyles(colors: Colors) {
   input: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingHorizontal: 12,
     paddingVertical: 10,
     color: colors.text,
     backgroundColor: colors.brancoSuave,
   },
-  dateRow: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
+  dateRow: { flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' },
   dateInputSmall: { width: 60, textAlign: 'center' },
   dateInputLarge: { width: 90, textAlign: 'center' },
   warning: { fontSize: 12, color: '#B5555A', marginTop: -4 },
@@ -409,7 +410,7 @@ function getStyles(colors: Colors) {
   },
   button: {
     backgroundColor: colors.primary,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingVertical: 12,
     alignItems: 'center',
     marginTop: 4,
@@ -420,7 +421,7 @@ function getStyles(colors: Colors) {
     backgroundColor: colors.card,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingVertical: 12,
     alignItems: 'center',
   },
@@ -430,7 +431,7 @@ function getStyles(colors: Colors) {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.card,
-    borderRadius: 14,
+    borderRadius: radii.md,
     padding: 14,
     borderWidth: 1,
     borderColor: colors.border,

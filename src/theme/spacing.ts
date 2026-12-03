@@ -12,4 +12,5 @@ export const radii = {
   sm: 10, // botões, inputs
   md: 14, // cards de item
   lg: 16, // cards grandes
+  pill: 20, // chips/pills (ChipSelector.tsx)
 } as const;

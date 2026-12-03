@@ -15,6 +15,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { typography } from '../theme/typography';
+import { spacing, radii } from '../theme/spacing';
 import mascoteIcon from '../../assets/mascote/avatar-circular-bust.png';
 import { Child, childFullName, childUsaFralda, Turno } from '../types/child';
 import { AtividadeExtracurricular } from '../types/weeklyRoutine';
@@ -373,14 +374,14 @@ function getStyles(colors: Colors) {
     marginBottom: 4,
   },
   privacyNote: {
-    fontSize: 12,
+    ...typography.caption,
     color: colors.textMuted,
-    marginBottom: 16,
+    marginBottom: spacing.md,
   },
   form: {
     backgroundColor: colors.card,
-    borderRadius: 16,
-    padding: 16,
+    borderRadius: radii.lg,
+    padding: spacing.md,
     gap: 10,
     borderWidth: 1,
     borderColor: colors.border,
@@ -397,19 +398,18 @@ function getStyles(colors: Colors) {
     marginVertical: 6,
   },
   label: {
-    fontSize: 13,
-    fontWeight: '600',
+    ...typography.label,
     color: colors.text,
   },
   helper: {
-    fontSize: 12,
+    ...typography.caption,
     color: colors.textMuted,
     marginTop: -4,
   },
   input: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingHorizontal: 12,
     paddingVertical: 10,
     color: colors.text,
@@ -417,7 +417,7 @@ function getStyles(colors: Colors) {
   },
   nomeRow: {
     flexDirection: 'row',
-    gap: 8,
+    gap: spacing.sm,
   },
   textArea: {
     minHeight: 70,
@@ -425,7 +425,7 @@ function getStyles(colors: Colors) {
   },
   dateRow: {
     flexDirection: 'row',
-    gap: 8,
+    gap: spacing.sm,
   },
   dateInputSmall: {
     width: 60,
@@ -444,7 +444,7 @@ function getStyles(colors: Colors) {
     alignSelf: 'flex-start',
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 14,
     paddingVertical: 8,
     backgroundColor: colors.brancoSuave,
@@ -463,7 +463,7 @@ function getStyles(colors: Colors) {
   },
   button: {
     backgroundColor: colors.primary,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingVertical: 12,
     alignItems: 'center',
     marginTop: 4,
@@ -481,11 +481,11 @@ function getStyles(colors: Colors) {
   },
   card: {
     backgroundColor: colors.card,
-    borderRadius: 14,
+    borderRadius: radii.md,
     padding: 14,
     borderWidth: 1,
     borderColor: colors.border,
-    gap: 4,
+    gap: spacing.xs,
   },
   cardHeader: {
     flexDirection: 'row',
@@ -512,7 +512,7 @@ function getStyles(colors: Colors) {
   cartaoDesfralde: {
     alignSelf: 'flex-start',
     backgroundColor: colors.azulGelo,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
     minHeight: 32,

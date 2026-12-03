@@ -15,6 +15,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { typography } from '../theme/typography';
+import { spacing, radii } from '../theme/spacing';
 import mascoteIcon from '../../assets/mascote/avatar-circular-bust.png';
 import { Caregiver } from '../types/caregiver';
 import { loadCaregivers, saveCaregivers } from '../storage/caregiverStorage';
@@ -274,11 +275,11 @@ function getStyles(colors: Colors) {
   container: { flex: 1, backgroundColor: colors.background },
   scrollContent: { paddingHorizontal: 20, paddingTop: 60, paddingBottom: 40 },
   title: { ...typography.title, color: colors.text },
-  subtitle: { fontSize: 13, color: colors.textMuted, marginTop: 2, marginBottom: 16 },
+  subtitle: { fontSize: 13, color: colors.textMuted, marginTop: 2, marginBottom: spacing.md },
   form: {
     backgroundColor: colors.card,
-    borderRadius: 16,
-    padding: 16,
+    borderRadius: radii.lg,
+    padding: spacing.md,
     gap: 10,
     borderWidth: 1,
     borderColor: colors.border,
@@ -288,23 +289,23 @@ function getStyles(colors: Colors) {
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  label: { fontSize: 13, fontWeight: '600', color: colors.text },
+  label: { ...typography.label, color: colors.text },
   input: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingHorizontal: 12,
     paddingVertical: 10,
     color: colors.text,
     backgroundColor: colors.brancoSuave,
   },
   warning: { fontSize: 12, color: '#B5555A', marginTop: -4 },
-  helper: { fontSize: 12, color: colors.textMuted, marginTop: -4 },
+  helper: { ...typography.caption, color: colors.textMuted, marginTop: -4 },
   toggleChip: {
     alignSelf: 'flex-start',
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 14,
     paddingVertical: 8,
     backgroundColor: colors.brancoSuave,
@@ -314,7 +315,7 @@ function getStyles(colors: Colors) {
   toggleChipTextSelected: { color: colors.text, fontWeight: '600' },
   button: {
     backgroundColor: colors.primary,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingVertical: 12,
     alignItems: 'center',
     marginTop: 4,
@@ -326,7 +327,7 @@ function getStyles(colors: Colors) {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.card,
-    borderRadius: 14,
+    borderRadius: radii.md,
     padding: 14,
     borderWidth: 1,
     borderColor: colors.border,
@@ -336,8 +337,8 @@ function getStyles(colors: Colors) {
   cardName: { fontSize: 16, fontWeight: '600', color: colors.text },
   principalTag: {
     backgroundColor: colors.lavandaClaro,
-    borderRadius: 10,
-    paddingHorizontal: 8,
+    borderRadius: radii.sm,
+    paddingHorizontal: spacing.sm,
     paddingVertical: 2,
   },
   principalTagTexto: { fontSize: 10, fontWeight: '700', color: colors.text },

@@ -16,6 +16,7 @@ import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/nativ
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { typography } from '../theme/typography';
+import { spacing, radii } from '../theme/spacing';
 import mascoteIcon from '../../assets/mascote/avatar-circular-bust.png';
 import FadeIn from '../components/FadeIn';
 import ChipSelector from '../components/ChipSelector';
@@ -1571,12 +1572,12 @@ function getStyles(colors: Colors) {
     subtitle: { fontSize: 13, color: colors.textMuted, marginTop: 2, marginBottom: 12 },
     empty: { textAlign: 'center', color: colors.textMuted, marginTop: 12 },
     mascoteEmpty: { width: 56, height: 56, marginBottom: 12 },
-    row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
+    row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginBottom: 12 },
     rowButtons: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 4 },
     chip: {
       borderWidth: 1,
       borderColor: colors.border,
-      borderRadius: 20,
+      borderRadius: radii.pill,
       paddingHorizontal: 12,
       paddingVertical: 6,
       minHeight: 44,
@@ -1588,8 +1589,8 @@ function getStyles(colors: Colors) {
     chipTextSelected: { color: colors.text, fontWeight: '600' },
     form: {
       backgroundColor: colors.card,
-      borderRadius: 16,
-      padding: 16,
+      borderRadius: radii.lg,
+      padding: spacing.md,
       gap: 10,
       borderWidth: 1,
       borderColor: colors.border,
@@ -1599,12 +1600,12 @@ function getStyles(colors: Colors) {
     resumoLinha: { fontSize: 13, color: colors.text },
     edit: { color: colors.textMuted, fontSize: 12, fontWeight: '600' },
     divider: { height: 1, backgroundColor: colors.border, marginVertical: 6 },
-    label: { fontSize: 13, fontWeight: '600', color: colors.text, marginTop: 4 },
-    helper: { fontSize: 12, color: colors.textMuted },
+    label: { ...typography.label, color: colors.text, marginTop: 4 },
+    helper: { ...typography.caption, color: colors.textMuted },
     input: {
       borderWidth: 1,
       borderColor: colors.border,
-      borderRadius: 10,
+      borderRadius: radii.sm,
       paddingHorizontal: 12,
       paddingVertical: 10,
       color: colors.text,
@@ -1614,7 +1615,7 @@ function getStyles(colors: Colors) {
     switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     saveButton: {
       backgroundColor: colors.primary,
-      borderRadius: 10,
+      borderRadius: radii.sm,
       paddingVertical: 12,
       paddingHorizontal: 16,
       alignItems: 'center',
@@ -1622,7 +1623,7 @@ function getStyles(colors: Colors) {
     saveButtonText: { color: colors.text, fontWeight: '600' },
     secondaryButton: {
       backgroundColor: colors.secondary,
-      borderRadius: 10,
+      borderRadius: radii.sm,
       paddingVertical: 12,
       paddingHorizontal: 16,
       alignItems: 'center',
@@ -1648,7 +1649,7 @@ function getStyles(colors: Colors) {
       flexDirection: 'row',
       alignItems: 'center',
       backgroundColor: colors.brancoSuave,
-      borderRadius: 10,
+      borderRadius: radii.sm,
       padding: 10,
       borderWidth: 1,
       borderColor: colors.border,
@@ -1659,13 +1660,13 @@ function getStyles(colors: Colors) {
     cuidadorCard: {
       borderWidth: 1,
       borderColor: colors.border,
-      borderRadius: 10,
+      borderRadius: radii.sm,
       padding: 10,
       gap: 6,
     },
     avisoGuia: { fontSize: 12, color: colors.textMuted, marginBottom: 4 },
     navRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 20 },
-    navSeta: { fontSize: 16, color: colors.text, paddingHorizontal: 8 },
+    navSeta: { fontSize: 16, color: colors.text, paddingHorizontal: spacing.sm },
     navLabel: { fontSize: 14, fontWeight: '700', color: colors.text, textTransform: 'capitalize' },
     warning: { fontSize: 12, color: '#B5555A' },
   });
