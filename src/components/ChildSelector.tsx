@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
-import { Colors } from '../theme/colors';
+import { Colors, childToneColor } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { Child, childFullName } from '../types/child';
 
@@ -31,10 +31,15 @@ export default function ChildSelector({ children, value, onChange }: Props) {
       <View style={styles.row}>
         {children.map((child) => {
           const selected = value.includes(child.id);
+          const tone = childToneColor(children, child.id, colors);
           return (
             <Pressable
               key={child.id}
-              style={[styles.chip, selected && styles.chipSelected]}
+              style={[
+                styles.chip,
+                { borderColor: tone },
+                selected && { backgroundColor: tone, borderColor: tone },
+              ]}
               onPress={() => toggle(child.id)}
             >
               <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
@@ -69,10 +74,6 @@ function getStyles(colors: Colors) {
     minHeight: 44,
     justifyContent: 'center',
     backgroundColor: colors.brancoSuave,
-  },
-  chipSelected: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
   },
   chipText: {
     fontSize: 13,

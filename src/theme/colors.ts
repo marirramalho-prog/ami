@@ -39,3 +39,20 @@ const dark = {
 
 export type Colors = { [K in keyof typeof light]: string };
 export const palettes = { light, dark } as const;
+
+// Tom fixo por filho — decision-log.md 2026-12-03. Rotaciona entre os 5 tons
+// de marca pela ordem de cadastro (índice no array de children), pra dar
+// identificação visual sem inventar cor nova fora do sistema de tokens.
+export const childToneKeys: (keyof Colors)[] = [
+  'lilasSuave',
+  'azulClaro',
+  'lavandaClaro',
+  'azulGelo',
+  'cinzaLilas',
+];
+
+export function childToneColor(children: { id: string }[], childId: string, colors: Colors): string {
+  const index = Math.max(0, children.findIndex((c) => c.id === childId));
+  const key = childToneKeys[index % childToneKeys.length];
+  return colors[key];
+}
