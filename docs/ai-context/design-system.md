@@ -17,8 +17,12 @@ Fonte: `src/theme/colors.ts`, que cita `lumi_registro_completo_projeto.docx` se�
 | — | `#3A3550` | `text` |
 | — | `#675F7A` | `textMuted` (escurecido de `#7A7390` em 2026-11-11 — `ux-backlog.md` #17, contraste AA) |
 | — | `#FFFFFF` | `card` |
+| — | `#6B5A96` | `ctaPrimary` (botões de ação — `ux-backlog.md` #27, 2026-12-03) |
+| — | `#FFFFFF` | `onCta` (texto sobre `ctaPrimary`) |
+| — | `#C9C2D9` | `ctaPrimaryDisabled` |
+| — | `#8F85A8` | `onCtaDisabled` |
 
-`text`, `textMuted` e `card` não vêm do documento de marca — foram definidos direto no código (decisão de implementação, não de marca).
+`text`, `textMuted`, `card`, `ctaPrimary` e os tokens `onCta*` não vêm do documento de marca — foram definidos direto no código (decisão de implementação, não de marca). `ctaPrimary` é **distinto** de `primary`: `primary` continua o lilás claro usado em chips/seleções e bolinhas de calendário (texto escuro por cima); `ctaPrimary` é só pros botões de ação principal (texto branco por cima) — ver `ux-backlog.md` #27 pro porquê da separação.
 
 ## Tipografia
 

@@ -457,9 +457,9 @@ export default function StoriesScreen() {
             disabled={!podeGerar}
           >
             {gerando ? (
-              <ActivityIndicator color={colors.text} />
+              <ActivityIndicator color={colors.onCta} />
             ) : (
-              <Text style={styles.buttonText}>Gerar história</Text>
+              <Text style={[styles.buttonText, !podeGerar && styles.buttonTextDisabled]}>Gerar história</Text>
             )}
           </Pressable>
         </View>
@@ -549,14 +549,15 @@ function getStyles(colors: Colors) {
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   switchLabel: { flex: 1 },
   button: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.ctaPrimary,
     borderRadius: radii.sm,
     paddingVertical: 12,
     alignItems: 'center',
     marginTop: 4,
   },
-  buttonDisabled: { opacity: 0.5 },
-  buttonText: { color: colors.text, fontWeight: '600' },
+  buttonDisabled: { backgroundColor: colors.ctaPrimaryDisabled },
+  buttonText: { color: colors.onCta, fontWeight: '600' },
+  buttonTextDisabled: { color: colors.onCtaDisabled },
   storyCard: {
     backgroundColor: colors.card,
     borderRadius: radii.lg,

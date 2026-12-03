@@ -172,7 +172,7 @@ export default function ChecklistScreen() {
             onPress={handleCreateTemplate}
             disabled={!nome.trim()}
           >
-            <Text style={styles.buttonText}>Criar checklist</Text>
+            <Text style={[styles.buttonText, !nome.trim() && styles.buttonTextDisabled]}>Criar checklist</Text>
           </Pressable>
           {templates.length > 0 && (
             <Pressable onPress={() => setFormExpanded(false)}>
@@ -283,13 +283,13 @@ function getStyles(colors: Colors) {
   scrollContent: { paddingHorizontal: 20, paddingTop: 60, paddingBottom: 40 },
   title: { ...typography.title, color: colors.text, marginBottom: spacing.md },
   novoChecklistButton: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.ctaPrimary,
     borderRadius: 12,
     paddingVertical: 14,
     alignItems: 'center',
     marginBottom: spacing.md,
   },
-  novoChecklistButtonText: { color: colors.text, fontWeight: '700', fontSize: 15 },
+  novoChecklistButtonText: { color: colors.onCta, fontWeight: '700', fontSize: 15 },
   cancelarLink: {
     color: colors.textMuted,
     textAlign: 'center',
@@ -330,14 +330,15 @@ function getStyles(colors: Colors) {
   tipoChipText: { fontSize: 13, color: colors.textMuted },
   tipoChipTextSelected: { color: colors.text, fontWeight: '600' },
   button: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.ctaPrimary,
     borderRadius: radii.sm,
     paddingVertical: 12,
     alignItems: 'center',
     marginTop: 4,
   },
-  buttonDisabled: { opacity: 0.5 },
-  buttonText: { color: colors.text, fontWeight: '600' },
+  buttonDisabled: { backgroundColor: colors.ctaPrimaryDisabled },
+  buttonText: { color: colors.onCta, fontWeight: '600' },
+  buttonTextDisabled: { color: colors.onCtaDisabled },
   list: { paddingVertical: 16, gap: 12 },
   card: {
     backgroundColor: colors.card,

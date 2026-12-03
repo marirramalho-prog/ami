@@ -418,7 +418,12 @@ export default function ImportEventModal({ visible, onClose, children, onAddEven
               onPress={handleConfirmar}
               disabled={!podeConfirmar || salvando}
             >
-              <Text style={styles.confirmarTexto}>
+              <Text
+                style={[
+                  styles.confirmarTexto,
+                  (!podeConfirmar || salvando) && styles.confirmarTextoDesabilitado,
+                ]}
+              >
                 {salvando ? 'Salvando…' : 'Confirmar e salvar na agenda'}
               </Text>
             </Pressable>
@@ -528,12 +533,13 @@ function getStyles(colors: Colors) {
   horaInput: { flex: 1 },
   warning: { fontSize: 12, color: '#B5555A' },
   confirmarBtn: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.ctaPrimary,
     borderRadius: 10,
     paddingVertical: 14,
     alignItems: 'center',
   },
-  confirmarBtnDesabilitado: { opacity: 0.5 },
-  confirmarTexto: { color: colors.text, fontWeight: '700', fontSize: 15 },
+  confirmarBtnDesabilitado: { backgroundColor: colors.ctaPrimaryDisabled },
+  confirmarTexto: { color: colors.onCta, fontWeight: '700', fontSize: 15 },
+  confirmarTextoDesabilitado: { color: colors.onCtaDisabled },
   });
 }

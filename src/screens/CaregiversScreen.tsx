@@ -260,7 +260,7 @@ export default function CaregiversScreen() {
             onPress={handleSave}
             disabled={!podeAdicionar}
           >
-            <Text style={styles.buttonText}>
+            <Text style={[styles.buttonText, !podeAdicionar && styles.buttonTextDisabled]}>
               {editingId ? 'Salvar alterações' : 'Adicionar cuidador(a)'}
             </Text>
           </Pressable>
@@ -314,14 +314,15 @@ function getStyles(colors: Colors) {
   toggleChipText: { fontSize: 13, color: colors.textMuted },
   toggleChipTextSelected: { color: colors.text, fontWeight: '600' },
   button: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.ctaPrimary,
     borderRadius: radii.sm,
     paddingVertical: 12,
     alignItems: 'center',
     marginTop: 4,
   },
-  buttonDisabled: { opacity: 0.5 },
-  buttonText: { color: colors.text, fontWeight: '600' },
+  buttonDisabled: { backgroundColor: colors.ctaPrimaryDisabled },
+  buttonText: { color: colors.onCta, fontWeight: '600' },
+  buttonTextDisabled: { color: colors.onCtaDisabled },
   list: { paddingBottom: 16, gap: 10 },
   card: {
     flexDirection: 'row',

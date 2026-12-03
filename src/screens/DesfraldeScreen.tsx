@@ -1614,13 +1614,13 @@ function getStyles(colors: Colors) {
     textArea: { minHeight: 60, textAlignVertical: 'top' },
     switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     saveButton: {
-      backgroundColor: colors.primary,
+      backgroundColor: colors.ctaPrimary,
       borderRadius: radii.sm,
       paddingVertical: 12,
       paddingHorizontal: 16,
       alignItems: 'center',
     },
-    saveButtonText: { color: colors.text, fontWeight: '600' },
+    saveButtonText: { color: colors.onCta, fontWeight: '600' },
     secondaryButton: {
       backgroundColor: colors.secondary,
       borderRadius: radii.sm,

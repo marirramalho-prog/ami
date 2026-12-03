@@ -265,7 +265,7 @@ export default function AssistantScreen() {
           onPress={handleEnviar}
           disabled={!texto.trim()}
         >
-          <Text style={styles.sendButtonText}>➤</Text>
+          <Text style={[styles.sendButtonText, !texto.trim() && styles.sendButtonTextDisabled]}>➤</Text>
         </Pressable>
       </View>
     </KeyboardAvoidingView>
@@ -339,12 +339,13 @@ function getStyles(colors: Colors) {
     width: 42,
     height: 42,
     borderRadius: 21,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.ctaPrimary,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  sendButtonDisabled: { opacity: 0.4 },
-  sendButtonText: { color: colors.text, fontSize: 16, fontWeight: '700' },
+  sendButtonDisabled: { backgroundColor: colors.ctaPrimaryDisabled },
+  sendButtonText: { color: colors.onCta, fontSize: 16, fontWeight: '700' },
+  sendButtonTextDisabled: { color: colors.onCtaDisabled },
 
   perguntaBox: {
     marginHorizontal: 20,

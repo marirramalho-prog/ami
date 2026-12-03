@@ -347,7 +347,7 @@ export default function ChildrenProfileScreen() {
             onPress={handleSave}
             disabled={!podeAdicionar}
           >
-            <Text style={styles.buttonText}>
+            <Text style={[styles.buttonText, !podeAdicionar && styles.buttonTextDisabled]}>
               {editingId ? 'Salvar alterações' : 'Adicionar filho(a)'}
             </Text>
           </Pressable>
@@ -462,18 +462,21 @@ function getStyles(colors: Colors) {
     fontWeight: '600',
   },
   button: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.ctaPrimary,
     borderRadius: radii.sm,
     paddingVertical: 12,
     alignItems: 'center',
     marginTop: 4,
   },
   buttonDisabled: {
-    opacity: 0.5,
+    backgroundColor: colors.ctaPrimaryDisabled,
   },
   buttonText: {
-    color: colors.text,
+    color: colors.onCta,
     fontWeight: '600',
+  },
+  buttonTextDisabled: {
+    color: colors.onCtaDisabled,
   },
   list: {
     paddingVertical: 16,
