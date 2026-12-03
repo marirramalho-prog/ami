@@ -4,6 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { typography } from '../theme/typography';
+import { spacing, radii } from '../theme/spacing';
 import mascoteIcon from '../../assets/mascote/avatar-circular-bust.png';
 import FadeIn from '../components/FadeIn';
 import { Child, childFullName } from '../types/child';
@@ -219,11 +220,11 @@ function getStyles(colors: Colors) {
   empty: { textAlign: 'center', color: colors.textMuted, marginTop: 12 },
   mascoteEmpty: { width: 56, height: 56, marginBottom: 12 },
   link: { color: colors.text, fontWeight: '600', marginTop: 12 },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginBottom: 12 },
   chip: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
     minHeight: 44,
@@ -237,7 +238,7 @@ function getStyles(colors: Colors) {
   filtroChip: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
     minHeight: 44,
@@ -261,7 +262,7 @@ function getStyles(colors: Colors) {
   icone: {
     width: 34,
     height: 34,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     backgroundColor: colors.lavandaClaro,
     alignItems: 'center',
     justifyContent: 'center',
@@ -272,7 +273,7 @@ function getStyles(colors: Colors) {
   observacao: { fontSize: 12, color: colors.textMuted },
   selo: {
     backgroundColor: colors.azulGelo,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 10,
     paddingVertical: 5,
     alignSelf: 'flex-start',
