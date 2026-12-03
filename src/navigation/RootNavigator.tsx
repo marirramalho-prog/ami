@@ -1,5 +1,6 @@
 import React from 'react';
-import { Text, Image } from 'react-native';
+import { Text, Image, View } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { NavigationContainer, LinkingOptions } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useThemeColors } from '../theme/useThemeColors';
@@ -17,16 +18,21 @@ import AssistantScreen from '../screens/AssistantScreen';
 
 const Tab = createBottomTabNavigator();
 
-const ICONS: Record<string, string> = {
-  Perfis: '👶',
-  Cuidadores: '🧑‍🤝‍🧑',
-  Agenda: '🗓️',
-  Checklist: '✅',
-  Descobrir: '🔍',
-  Histórias: '📖',
-  Sono: '🌙',
-  Cuidados: '🩺',
-  Desfralde: '🧻',
+// Ícones de traço (Feather, via @expo/vector-icons) — substituem os emoji
+// originais, que traziam cor saturada fora da paleta e mudavam de desenho
+// entre iPhone e Android (ux-backlog.md #28, auditoria de design 2026-12-02).
+// Nenhum ícone médico (cruz, estetoscópio, comprimido, termômetro) — guardrail
+// de marca em product-brief.md.
+const ICONS: Record<string, keyof typeof Feather.glyphMap> = {
+  Perfis: 'smile',
+  Cuidadores: 'user-check',
+  Agenda: 'calendar',
+  Checklist: 'check-square',
+  Descobrir: 'search',
+  Histórias: 'book-open',
+  Sono: 'moon',
+  Cuidados: 'heart',
+  Desfralde: 'feather',
 };
 
 // Rótulos exibidos na barra de abas — abreviados só onde o nome
@@ -72,19 +78,34 @@ export default function RootNavigator() {
           tabBarInactiveTintColor: colors.textMuted,
           tabBarStyle: { backgroundColor: colors.card, borderTopColor: colors.border },
           tabBarItemStyle: { paddingHorizontal: 0, paddingTop: 2 },
-          tabBarIcon: () =>
-            route.name === 'Âmi' ? (
-              <Image source={mascoteIcon} style={{ width: 20, height: 20 }} resizeMode="contain" />
-            ) : (
-              <Text allowFontScaling={false} style={{ fontSize: 16 }}>
-                {ICONS[route.name]}
-              </Text>
-            ),
+          tabBarIcon: ({ focused, color }) => (
+            <View
+              style={{
+                width: 32,
+                height: 24,
+                borderRadius: 12,
+                backgroundColor: focused ? colors.azulGelo : 'transparent',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              {route.name === 'Âmi' ? (
+                <Image source={mascoteIcon} style={{ width: 18, height: 18 }} resizeMode="contain" />
+              ) : (
+                <Feather name={ICONS[route.name]} size={18} color={color} />
+              )}
+            </View>
+          ),
           // allowFontScaling={false}: com a fonte do sistema ampliada (Dynamic Type), o
-          // rótulo de 10px crescia e as 9 abas se sobrepunham — a barra de abas é
-          // "chrome" de navegação compacto por design, não corpo de texto (ux-backlog.md #25)
-          tabBarLabel: ({ color }) => (
-            <Text allowFontScaling={false} style={{ fontSize: 10, color, textAlign: 'center' }}>
+          // rótulo crescia e as 9 abas se sobrepunham — a barra de abas é
+          // "chrome" de navegação compacto por design, não corpo de texto (ux-backlog.md #25).
+          // 11px (não os 12px do canvas): com 9 abas + rótulo inteiro, 12px voltava a cortar
+          // em mobile (375px) — verificado no preview, documentado em ux-backlog.md #28.
+          tabBarLabel: ({ color, focused }) => (
+            <Text
+              allowFontScaling={false}
+              style={{ fontSize: 11, color, textAlign: 'center', fontWeight: focused ? '600' : '400' }}
+            >
               {TAB_LABELS[route.name] || route.name}
             </Text>
           ),
