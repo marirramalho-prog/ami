@@ -3,6 +3,7 @@ import { View, Text, TextInput, Pressable, FlatList, StyleSheet } from 'react-na
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { typography } from '../theme/typography';
+import { spacing, radii } from '../theme/spacing';
 import { mockActivities, PILOT_CITY } from '../data/mockActivities';
 import { ActivityCategory } from '../types/activity';
 import FadeIn from '../components/FadeIn';
@@ -102,7 +103,7 @@ function getStyles(colors: Colors) {
   city: { fontSize: 13, color: colors.textMuted, marginTop: 2, marginBottom: 12 },
   banner: {
     backgroundColor: colors.lavandaClaro,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     padding: 10,
     marginBottom: 12,
   },
@@ -110,18 +111,18 @@ function getStyles(colors: Colors) {
   input: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingHorizontal: 12,
     paddingVertical: 10,
     color: colors.text,
     backgroundColor: colors.card,
     marginBottom: 10,
   },
-  categoriaRow: { flexDirection: 'row', gap: 8, marginBottom: 12 },
+  categoriaRow: { flexDirection: 'row', gap: spacing.sm, marginBottom: 12 },
   categoriaChip: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
     minHeight: 44,
@@ -134,7 +135,7 @@ function getStyles(colors: Colors) {
   list: { paddingBottom: 40, gap: 10 },
   card: {
     backgroundColor: colors.card,
-    borderRadius: 14,
+    borderRadius: radii.md,
     padding: 14,
     borderWidth: 1,
     borderColor: colors.border,
