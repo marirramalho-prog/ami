@@ -15,6 +15,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { typography } from '../theme/typography';
+import { spacing, radii } from '../theme/spacing';
 import { Child } from '../types/child';
 import { loadChildren } from '../storage/childrenStorage';
 import { ChatConversation, ChatMessage } from '../types/chat';
@@ -289,7 +290,7 @@ function getStyles(colors: Colors) {
   trocarConversa: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 10,
     paddingVertical: 5,
     minHeight: 44,
@@ -299,7 +300,7 @@ function getStyles(colors: Colors) {
   chatContent: { paddingHorizontal: 20, paddingBottom: 12, gap: 10, flexGrow: 1 },
   bubble: {
     maxWidth: '85%',
-    borderRadius: 16,
+    borderRadius: radii.lg,
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
@@ -318,16 +319,16 @@ function getStyles(colors: Colors) {
   inputRow: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    gap: 8,
+    gap: spacing.sm,
     borderTopWidth: 1,
     borderTopColor: colors.border,
-    padding: 16,
+    padding: spacing.md,
   },
   input: {
     flex: 1,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 16,
     paddingVertical: 10,
     color: colors.text,
@@ -348,7 +349,7 @@ function getStyles(colors: Colors) {
   perguntaBox: {
     marginHorizontal: 20,
     backgroundColor: colors.card,
-    borderRadius: 16,
+    borderRadius: radii.lg,
     borderWidth: 1,
     borderColor: colors.border,
     padding: 20,
@@ -360,7 +361,7 @@ function getStyles(colors: Colors) {
   perguntaBotao: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 24,
     paddingVertical: 10,
     backgroundColor: colors.brancoSuave,
@@ -372,7 +373,7 @@ function getStyles(colors: Colors) {
   listaContent: { paddingHorizontal: 20, paddingTop: 4, gap: 10, paddingBottom: 16 },
   conversaCard: {
     backgroundColor: colors.card,
-    borderRadius: 14,
+    borderRadius: radii.md,
     padding: 14,
     borderWidth: 1,
     borderColor: colors.border,
@@ -381,8 +382,8 @@ function getStyles(colors: Colors) {
   conversaCardHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   temaTag: {
     backgroundColor: colors.lavandaClaro,
-    borderRadius: 10,
-    paddingHorizontal: 8,
+    borderRadius: radii.sm,
+    paddingHorizontal: spacing.sm,
     paddingVertical: 2,
   },
   temaTagTexto: { fontSize: 10, fontWeight: '700', color: colors.text },
@@ -390,7 +391,7 @@ function getStyles(colors: Colors) {
   conversaTitulo: { fontSize: 14, fontWeight: '600', color: colors.text },
   conversaPreview: { fontSize: 12, color: colors.textMuted },
   empty: { textAlign: 'center', color: colors.textMuted, marginTop: 12 },
-  novaConversaLink: { padding: 16, alignItems: 'center' },
+  novaConversaLink: { padding: spacing.md, alignItems: 'center' },
   novaConversaLinkTexto: { color: colors.text, fontWeight: '600', fontSize: 13 },
   });
 }
