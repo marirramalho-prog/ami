@@ -16,6 +16,7 @@ import { Child, childFullName } from '../types/child';
 import { AgendaEvent } from '../types/routine';
 import { ExtractedEvent, CampoExtraido } from '../types/eventImport';
 import { extractEventsFromFile } from '../utils/eventImportApi';
+import { radii } from '../theme/spacing';
 import { pickFromCamera, pickFromGallery, pickFromFile } from '../utils/pickEventSource';
 import { isValidDatePart } from '../utils/date';
 import { addDays } from '../utils/calendarDates';
@@ -495,7 +496,7 @@ function getStyles(colors: Colors) {
   opcaoTexto: { fontSize: 15, color: colors.text, fontWeight: '600' },
   card: {
     backgroundColor: colors.card,
-    borderRadius: 16,
+    borderRadius: radii.lg,
     padding: 14,
     gap: 10,
     borderWidth: 1,
@@ -516,7 +517,7 @@ function getStyles(colors: Colors) {
   input: {
     borderWidth: 1,
     borderColor: colors.borderInput,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingHorizontal: 12,
     paddingVertical: 10,
     color: colors.text,
@@ -534,7 +535,7 @@ function getStyles(colors: Colors) {
   warning: { fontSize: 12, color: '#B5555A' },
   confirmarBtn: {
     backgroundColor: colors.ctaPrimary,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingVertical: 14,
     alignItems: 'center',
   },

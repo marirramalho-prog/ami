@@ -2,6 +2,7 @@ import React, { useMemo, useRef } from 'react';
 import { View, TextInput, StyleSheet } from 'react-native';
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
+import { radii } from '../theme/spacing';
 
 type TextInputRef = React.ComponentRef<typeof TextInput>;
 
@@ -91,7 +92,7 @@ function getStyles(colors: Colors) {
     input: {
       borderWidth: 1,
       borderColor: colors.borderInput,
-      borderRadius: 10,
+      borderRadius: radii.sm,
       paddingHorizontal: 12,
       paddingVertical: 10,
       color: colors.text,

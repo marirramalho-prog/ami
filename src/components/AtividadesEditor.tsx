@@ -3,6 +3,7 @@ import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { AtividadeExtracurricular, DIAS_SEMANA, DiaKey } from '../types/weeklyRoutine';
+import { radii } from '../theme/spacing';
 import { ATIVIDADES_SUGERIDAS } from '../data/atividadesSugeridas';
 import DiasSemanaSelector from './DiasSemanaSelector';
 import HoraInput from './HoraInput';
@@ -163,7 +164,7 @@ function getStyles(colors: Colors) {
   input: {
     borderWidth: 1,
     borderColor: colors.borderInput,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingHorizontal: 12,
     paddingVertical: 10,
     color: colors.text,
@@ -172,7 +173,7 @@ function getStyles(colors: Colors) {
   sugestoesBox: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     backgroundColor: colors.card,
     marginTop: 4,
     overflow: 'hidden',
@@ -183,7 +184,7 @@ function getStyles(colors: Colors) {
   horarioInput: { flex: 1 },
   addButton: {
     backgroundColor: colors.secondary,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingVertical: 10,
     alignItems: 'center',
   },

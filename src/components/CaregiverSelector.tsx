@@ -3,6 +3,7 @@ import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { Caregiver } from '../types/caregiver';
+import { radii } from '../theme/spacing';
 
 interface Props {
   caregivers: Caregiver[];
@@ -65,7 +66,7 @@ function getStyles(colors: Colors) {
   chip: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
     minHeight: 44,

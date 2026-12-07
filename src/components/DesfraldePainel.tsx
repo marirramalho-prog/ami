@@ -18,6 +18,7 @@ import {
 } from '../utils/desfraldeCalc';
 import { addDays, addMonths, labelDataCurta, labelMesAno, startOfWeek } from '../utils/calendarDates';
 import { dateKey } from '../utils/date';
+import { radii } from '../theme/spacing';
 
 type Periodo = 'dia' | 'semana' | 'mes';
 
@@ -246,7 +247,7 @@ function getStyles(colors: Colors) {
   return StyleSheet.create({
     form: {
       backgroundColor: colors.card,
-      borderRadius: 16,
+      borderRadius: radii.lg,
       padding: 16,
       gap: 10,
       borderWidth: 1,
