@@ -194,7 +194,7 @@ export default function CaregiversScreen() {
             onPress={() => setFormExpanded(true)}
             accessibilityRole="button"
           >
-            <Text style={styles.novoButtonText}>+ Novo cuidador(a)</Text>
+            <Text style={styles.novoButtonText}>Novo (+)</Text>
           </Pressable>
         )}
 

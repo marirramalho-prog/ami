@@ -253,7 +253,7 @@ export default function ChildrenProfileScreen() {
             onPress={() => setFormExpanded(true)}
             accessibilityRole="button"
           >
-            <Text style={styles.novoButtonText}>+ Novo filho(a)</Text>
+            <Text style={styles.novoButtonText}>Novo (+)</Text>
           </Pressable>
         )}
 
