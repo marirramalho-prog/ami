@@ -7,7 +7,7 @@ import { typography } from '../theme/typography';
 import { spacing, radii } from '../theme/spacing';
 import mascoteIcon from '../../assets/mascote/avatar-circular-bust.png';
 import FadeIn from '../components/FadeIn';
-import { Child, childFullName } from '../types/child';
+import { Child, childFirstName } from '../types/child';
 import { CareMilestone, CategoriaCuidado } from '../types/careMilestone';
 import { AGENDA_CUIDADOS } from '../data/agendaCuidados';
 import { loadChildren } from '../storage/childrenStorage';
@@ -128,7 +128,7 @@ export default function CareScreen() {
                 onPress={() => setChildId(c.id)}
               >
                 <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
-                  {c.avatar} {childFullName(c)}
+                  {c.avatar} {childFirstName(c)}
                 </Text>
               </Pressable>
             );

@@ -18,7 +18,7 @@ import { typography } from '../theme/typography';
 import { spacing, radii } from '../theme/spacing';
 import mascoteIcon from '../../assets/mascote/avatar-circular-bust.png';
 import FadeIn from '../components/FadeIn';
-import { Child, childFullName } from '../types/child';
+import { Child, childFirstName, childFullName } from '../types/child';
 import {
   DailyLog,
   Despertar,
@@ -359,7 +359,7 @@ export default function SleepScreen() {
                 onPress={() => handleSelecionarFilho(c.id)}
               >
                 <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
-                  {c.avatar} {childFullName(c)}
+                  {c.avatar} {childFirstName(c)}
                 </Text>
               </Pressable>
             );

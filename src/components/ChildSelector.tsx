@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { Colors, childToneColor } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
-import { Child, childFullName } from '../types/child';
+import { Child, childFirstName } from '../types/child';
 
 interface Props {
   children: Child[];
@@ -43,7 +43,7 @@ export default function ChildSelector({ children, value, onChange }: Props) {
               onPress={() => toggle(child.id)}
             >
               <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
-                {child.avatar} {childFullName(child)}
+                {child.avatar} {childFirstName(child)}
               </Text>
             </Pressable>
           );
