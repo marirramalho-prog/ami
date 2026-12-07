@@ -3,6 +3,7 @@ import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { Colors, childToneColor } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { Child, childFirstName } from '../types/child';
+import { radii } from '../theme/spacing';
 
 interface Props {
   children: Child[];
@@ -68,7 +69,7 @@ function getStyles(colors: Colors) {
   chip: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
     minHeight: 44,

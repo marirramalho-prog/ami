@@ -6,6 +6,7 @@ import FadeIn from './FadeIn';
 import { DailyLog, SleepSchedule } from '../types/sleep';
 import { addDays, isSameDay } from '../utils/calendarDates';
 import { dateKey } from '../utils/date';
+import { radii } from '../theme/spacing';
 
 interface Props {
   inicioSemana: Date;
@@ -172,7 +173,7 @@ function getStyles(colors: Colors) {
   itemLinha: { fontSize: 10, color: colors.text },
   detalhe: {
     backgroundColor: colors.card,
-    borderRadius: 14,
+    borderRadius: radii.md,
     padding: 12,
     borderWidth: 1,
     borderColor: colors.border,

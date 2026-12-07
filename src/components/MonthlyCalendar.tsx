@@ -8,6 +8,7 @@ import { Caregiver } from '../types/caregiver';
 import { AgendaEvent, ChecklistTemplate } from '../types/routine';
 import { isSameDay, isSameMonth, monthGrid } from '../utils/calendarDates';
 import { getEventsForDate, tipoCor } from '../utils/calendarEvents';
+import { radii } from '../theme/spacing';
 
 interface Props {
   mesReferencia: Date;
@@ -176,7 +177,7 @@ function getStyles(colors: Colors) {
   maisTexto: { fontSize: 10, color: colors.textMuted },
   detalhe: {
     backgroundColor: colors.card,
-    borderRadius: 14,
+    borderRadius: radii.md,
     padding: 12,
     borderWidth: 1,
     borderColor: colors.border,

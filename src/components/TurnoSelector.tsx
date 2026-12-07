@@ -3,6 +3,7 @@ import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { Turno } from '../types/child';
+import { radii } from '../theme/spacing';
 
 const OPTIONS: { value: Turno; label: string }[] = [
   { value: 'manha', label: 'Manhã' },
@@ -56,7 +57,7 @@ function getStyles(colors: Colors) {
     flex: 1,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingVertical: 10,
     alignItems: 'center',
     backgroundColor: colors.brancoSuave,

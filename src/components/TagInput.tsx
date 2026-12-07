@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
+import { radii } from '../theme/spacing';
 
 interface Props {
   label: string;
@@ -85,7 +86,7 @@ function getStyles(colors: Colors) {
     flex: 1,
     borderWidth: 1,
     borderColor: colors.borderInput,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     paddingHorizontal: 12,
     paddingVertical: 10,
     color: colors.text,
@@ -93,7 +94,7 @@ function getStyles(colors: Colors) {
   },
   addButton: {
     width: 42,
-    borderRadius: 10,
+    borderRadius: radii.sm,
     backgroundColor: colors.secondary,
     alignItems: 'center',
     justifyContent: 'center',
@@ -110,7 +111,7 @@ function getStyles(colors: Colors) {
   },
   tag: {
     backgroundColor: colors.lavandaClaro,
-    borderRadius: 20,
+    borderRadius: radii.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
     minHeight: 44,

@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 import { ConteudoGuiaItem } from '../types/conteudoGuia';
+import { radii } from '../theme/spacing';
 
 interface Props {
   item: ConteudoGuiaItem;
@@ -59,7 +60,7 @@ function getStyles(colors: Colors) {
     seta: { fontSize: 12, color: colors.textMuted, marginLeft: 8 },
     selo: {
       backgroundColor: colors.azulGelo,
-      borderRadius: 20,
+      borderRadius: radii.pill,
       paddingHorizontal: 10,
       paddingVertical: 5,
       alignSelf: 'flex-start',
