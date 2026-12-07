@@ -44,11 +44,16 @@ export default function CaregiversScreen() {
   const [caregivers, setCaregivers] = useState<Caregiver[]>([]);
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState<string | null>(null);
+  // Aberto por padrão só quando ainda não há nenhum cuidador cadastrado — com
+  // pelo menos um já existente, o formulário some atrás do botão "+ Novo
+  // cuidador(a)" pra não poluir a tela (ux-backlog.md, pedido da Mari em 2026-12-07).
+  const [formExpanded, setFormExpanded] = useState(true);
 
   useFocusEffect(
     useCallback(() => {
       loadCaregivers().then((loaded) => {
         setCaregivers(loaded);
+        setFormExpanded(loaded.length === 0);
         // primeiro cuidador cadastrado: sugere já como principal (quem
         // baixou o app), mas a pessoa pode desmarcar se quiser.
         if (loaded.length === 0) setForm((prev) => ({ ...prev, principal: true }));
@@ -62,6 +67,7 @@ export default function CaregiversScreen() {
 
   function handleEdit(caregiver: Caregiver) {
     setEditingId(caregiver.id);
+    setFormExpanded(true);
     setForm({
       nomeCompleto: caregiver.nomeCompleto,
       dia: caregiver.dataNascimento.dia,
@@ -77,6 +83,7 @@ export default function CaregiversScreen() {
   function handleCancelEdit() {
     setEditingId(null);
     setForm(emptyForm);
+    setFormExpanded(caregivers.length === 0);
   }
 
   async function handleSave() {
@@ -106,6 +113,7 @@ export default function CaregiversScreen() {
     await saveCaregivers(updated);
     setEditingId(null);
     setForm(emptyForm);
+    setFormExpanded(false);
   }
 
   function handleRemove(id: string) {
@@ -180,6 +188,17 @@ export default function CaregiversScreen() {
           }
         />
 
+        {!formExpanded && (
+          <Pressable
+            style={styles.novoButton}
+            onPress={() => setFormExpanded(true)}
+            accessibilityRole="button"
+          >
+            <Text style={styles.novoButtonText}>+ Novo cuidador(a)</Text>
+          </Pressable>
+        )}
+
+        {formExpanded && (
         <View style={styles.form}>
           <View style={styles.formHeaderRow}>
             <Text style={styles.label}>
@@ -264,7 +283,13 @@ export default function CaregiversScreen() {
               {editingId ? 'Salvar alterações' : 'Adicionar cuidador(a)'}
             </Text>
           </Pressable>
+          {!editingId && caregivers.length > 0 && (
+            <Pressable onPress={() => setFormExpanded(false)}>
+              <Text style={styles.cancelarLink}>cancelar</Text>
+            </Pressable>
+          )}
         </View>
+        )}
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -283,6 +308,20 @@ function getStyles(colors: Colors) {
     gap: 10,
     borderWidth: 1,
     borderColor: colors.border,
+  },
+  novoButton: {
+    backgroundColor: colors.ctaPrimary,
+    borderRadius: radii.md,
+    paddingVertical: 14,
+    alignItems: 'center',
+  },
+  novoButtonText: { color: colors.onCta, fontWeight: '700', fontSize: 15 },
+  cancelarLink: {
+    color: colors.textMuted,
+    textAlign: 'center',
+    fontSize: 13,
+    minHeight: 44,
+    textAlignVertical: 'center',
   },
   formHeaderRow: {
     flexDirection: 'row',

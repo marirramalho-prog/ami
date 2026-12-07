@@ -4,7 +4,10 @@ import { Colors } from '../theme/colors';
 import { useThemeColors } from '../theme/useThemeColors';
 
 // Placeholder até existir um conjunto de avatares ilustrados da marca.
-export const AVATAR_OPTIONS = ['🦄', '🌟', '🦋', '🐰', '🐻', '🌈', '🐱', '🦊'];
+export const AVATAR_OPTIONS = [
+  '🦄', '🌟', '🦋', '🐰', '🐻', '🌈', '🐱', '🦊',
+  '🐶', '🐼', '🦁', '🐢', '🐧', '🦉', '🐙', '🐸',
+];
 
 const AVATAR_NAMES: Record<string, string> = {
   '🦄': 'Unicórnio',
@@ -15,6 +18,14 @@ const AVATAR_NAMES: Record<string, string> = {
   '🌈': 'Arco-íris',
   '🐱': 'Gato',
   '🦊': 'Raposa',
+  '🐶': 'Cachorro',
+  '🐼': 'Panda',
+  '🦁': 'Leão',
+  '🐢': 'Tartaruga',
+  '🐧': 'Pinguim',
+  '🦉': 'Coruja',
+  '🐙': 'Polvo',
+  '🐸': 'Sapo',
 };
 
 interface Props {
