@@ -63,10 +63,17 @@ export default function ChildrenProfileScreen() {
   const [processos, setProcessos] = useState<DesfraldeProcesso[]>([]);
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState<string | null>(null);
+  // Aberto por padrão só quando ainda não há nenhum filho cadastrado — com
+  // pelo menos um perfil existente, o formulário some atrás do botão "+ Novo
+  // filho(a)" pra não poluir a tela (ux-backlog.md, pedido da Mari em 2026-12-07).
+  const [formExpanded, setFormExpanded] = useState(true);
 
   useFocusEffect(
     useCallback(() => {
-      loadChildren().then(setChildren);
+      loadChildren().then((loaded) => {
+        setChildren(loaded);
+        setFormExpanded(loaded.length === 0);
+      });
       loadProcessos().then(setProcessos);
     }, []),
   );
@@ -81,6 +88,7 @@ export default function ChildrenProfileScreen() {
 
   function handleEdit(child: Child) {
     setEditingId(child.id);
+    setFormExpanded(true);
     setForm({
       nome: child.nome,
       dia: child.dataNascimento.dia,
@@ -100,6 +108,7 @@ export default function ChildrenProfileScreen() {
   function handleCancelEdit() {
     setEditingId(null);
     setForm(emptyForm);
+    setFormExpanded(children.length === 0);
   }
 
   async function handleSave() {
@@ -129,6 +138,7 @@ export default function ChildrenProfileScreen() {
     await syncChecklistsForAllChildren(updated);
     setEditingId(null);
     setForm(emptyForm);
+    setFormExpanded(false);
   }
 
   function handleRemove(id: string) {
@@ -237,6 +247,17 @@ export default function ChildrenProfileScreen() {
           }
         />
 
+        {!formExpanded && (
+          <Pressable
+            style={styles.novoButton}
+            onPress={() => setFormExpanded(true)}
+            accessibilityRole="button"
+          >
+            <Text style={styles.novoButtonText}>+ Novo filho(a)</Text>
+          </Pressable>
+        )}
+
+        {formExpanded && (
         <View style={styles.form}>
           <View style={styles.formHeaderRow}>
             <Text style={styles.sectionTitle}>
@@ -351,7 +372,13 @@ export default function ChildrenProfileScreen() {
               {editingId ? 'Salvar alterações' : 'Adicionar filho(a)'}
             </Text>
           </Pressable>
+          {!editingId && children.length > 0 && (
+            <Pressable onPress={() => setFormExpanded(false)}>
+              <Text style={styles.cancelarLink}>cancelar</Text>
+            </Pressable>
+          )}
         </View>
+        )}
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -385,6 +412,20 @@ function getStyles(colors: Colors) {
     gap: 10,
     borderWidth: 1,
     borderColor: colors.border,
+  },
+  novoButton: {
+    backgroundColor: colors.ctaPrimary,
+    borderRadius: radii.md,
+    paddingVertical: 14,
+    alignItems: 'center',
+  },
+  novoButtonText: { color: colors.onCta, fontWeight: '700', fontSize: 15 },
+  cancelarLink: {
+    color: colors.textMuted,
+    textAlign: 'center',
+    fontSize: 13,
+    minHeight: 44,
+    textAlignVertical: 'center',
   },
   sectionTitle: {
     fontSize: 14,
