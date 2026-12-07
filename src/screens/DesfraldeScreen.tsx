@@ -26,7 +26,7 @@ import DateFields from '../components/DateFields';
 import DesfraldePainel from '../components/DesfraldePainel';
 import DiasSemanaSelector from '../components/DiasSemanaSelector';
 import CaregiverSelector from '../components/CaregiverSelector';
-import { Child, childFullName, childUsaFralda } from '../types/child';
+import { Child, childFirstName, childFullName, childUsaFralda } from '../types/child';
 import { Caregiver } from '../types/caregiver';
 import { DiaKey } from '../types/weeklyRoutine';
 import {
@@ -862,7 +862,7 @@ export default function DesfraldeScreen() {
                 }}
               >
                 <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
-                  {c.avatar} {childFullName(c)}
+                  {c.avatar} {childFirstName(c)}
                 </Text>
               </Pressable>
             );

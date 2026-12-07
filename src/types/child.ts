@@ -26,6 +26,14 @@ export function childFullName(child: Pick<Child, 'nome'>): string {
   return child.nome;
 }
 
+// Só a primeira palavra do nome — pros chips/seletores compactos, repetidos
+// em várias telas (ux-backlog.md #33). Relatórios, compartilhamento e título
+// de checklist continuam com childFullName(), que ajuda a diferenciar
+// filhos com o mesmo primeiro nome.
+export function childFirstName(child: Pick<Child, 'nome'>): string {
+  return child.nome.trim().split(/\s+/)[0] || child.nome;
+}
+
 // Perfis cadastrados antes do campo "Usa fralda?" existir não têm o valor
 // salvo — tratamos ausente como "sim" pra não esconder o Desfralde de quem
 // já estava usando.
